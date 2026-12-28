@@ -1,0 +1,17 @@
+[package]
+name = "cosmic-ext-parts"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Interface parts shared by a family of COSMIC apps: menus, drawer, sidebar, search box, empty page"
+
+[features]
+# A window without a desktop for an app's own tests. Turn it on under [dev-dependencies].
+screen = []
+
+# By its address alone, as the app names it too: Cargo takes a `rev` for another library. The app's Cargo.lock says
+# which revision is built.
+[dependencies]
+cosmic-ext-new-id = { path = "new-id" }
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["winit", "wayland", "multi-window"] }

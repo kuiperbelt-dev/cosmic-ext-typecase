@@ -1,0 +1,37 @@
+[package]
+name = "cosmic-ext-typecase"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Font manager for the COSMIC desktop"
+repository = "https://github.com/kuiperbelt-dev/cosmic-ext-typecase"
+
+[workspace]
+members = [".", "crates/typecase-core", "crates/cosmic-keylabel"]
+
+[dependencies]
+typecase-core = { path = "crates/typecase-core" }
+# Menus, drawer, sidebar, search box and empty page, the same in every app (vendor/README.md).
+cosmic-ext-parts = { path = "vendor/cosmic-ext-parts" }
+cosmic-keylabel = { path = "crates/cosmic-keylabel" }
+# Software renderer only: the GPU renderer starts later and uses more memory.
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["winit", "wayland", "tokio", "multi-window", "desktop", "desktop-systemd-scope", "single-instance", "xdg-portal", "about"] }
+futures = "0.3"
+i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.10"
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+# The toaster's message ids come from it.
+slotmap = "1"
+tokio = { version = "1", features = ["rt", "time", "sync"] }
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+debug = 1
+
+# The software renderer's damage grouping, see vendor/iced_graphics/PATCH.md.
+[patch."https://github.com/pop-os/libcosmic.git"]
+iced_graphics = { path = "vendor/iced_graphics" }

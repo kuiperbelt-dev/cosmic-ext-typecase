@@ -1,0 +1,6 @@
+# Typecase changelog
+
+## 0.1.0 (2026-12-28)
+
+- First version: a list of all fonts with your own sample text, kinds, search and favorites; a page for each font;
+  comparing up to four; adding and deleting with Undo; Google Fonts; a window for a font file opened in Files.

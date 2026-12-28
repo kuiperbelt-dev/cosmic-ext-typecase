@@ -1,0 +1,24 @@
+Source: cosmic-ext-typecase
+Section: utils
+Priority: optional
+Maintainer: Preston Brown <7024735+prestonbrown@users.noreply.github.com>
+Build-Depends:
+    debhelper-compat (=13),
+    just (>= 1.13),
+    libxkbcommon-dev,
+    pkg-config,
+    rust-all,
+Standards-Version: 4.6.2
+Homepage: https://github.com/kuiperbelt-dev/cosmic-ext-typecase
+Vcs-Browser: https://github.com/kuiperbelt-dev/cosmic-ext-typecase
+Vcs-Git: https://github.com/kuiperbelt-dev/cosmic-ext-typecase.git
+Rules-Requires-Root: no
+
+Package: cosmic-ext-typecase
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, ${shlibs:Depends}, libwayland-client0, libxkbcommon0
+Recommends: xdg-utils
+Description: Font manager for the COSMIC(TM) desktop
+ Typecase shows every installed font in its own letters, with a text of your
+ own. It compares fonts, adds and deletes font files for the user without a
+ password, and browses and installs Google Fonts.

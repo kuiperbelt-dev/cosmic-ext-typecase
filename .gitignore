@@ -1,0 +1,14 @@
+.cargo/
+.cargo-vendor/
+debian/cosmic-ext-typecase/
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.log
+debian/*.substvars
+/dist
+/out
+__pycache__/
+*-REPORT.md
+/target
+/.worktrees

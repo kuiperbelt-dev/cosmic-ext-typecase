@@ -1,0 +1,18 @@
+[package]
+name = "typecase-core"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Finds, sorts, draws, installs and removes fonts, and reads the catalog of Google Fonts"
+publish = false
+
+[dependencies]
+cosmic-text = "0.19"
+ttf-parser = "0.25"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"

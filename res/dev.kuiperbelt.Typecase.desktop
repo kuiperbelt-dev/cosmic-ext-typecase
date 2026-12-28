@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Typecase
+GenericName=Font manager
+Comment=See, compare, add and delete fonts
+Keywords=fonts;typeface;typography;google fonts;ttf;otf;font viewer;
+Exec=cosmic-ext-typecase %F
+Icon=dev.kuiperbelt.Typecase
+Terminal=false
+Categories=Utility;
+MimeType=font/ttf;font/otf;font/collection;font/sfnt;application/x-font-ttf;application/x-font-otf;application/vnd.ms-opentype;
+StartupNotify=true

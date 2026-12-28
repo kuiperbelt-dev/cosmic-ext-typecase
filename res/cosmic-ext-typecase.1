@@ -1,0 +1,31 @@
+.TH COSMIC-EXT-TYPECASE 1 "December 2026" "Typecase"
+.SH NAME
+cosmic\-ext\-typecase \- font manager for the COSMIC desktop
+.SH SYNOPSIS
+.B cosmic\-ext\-typecase
+.RI [ "FONT FILE" ...]
+.br
+.B cosmic\-ext\-typecase \-\-show
+.I "FONT NAME"
+.SH DESCRIPTION
+Without arguments, opens the window with all fonts. With font files, shows them and offers to install them.
+.SH OPTIONS
+.TP
+.BI \-\-show " NAME"
+Open the page of an installed font.
+.TP
+.BR \-\-version ", " \-V
+Print the version.
+.TP
+.BR \-\-help ", " \-h
+Print the usage.
+.SH FILES
+.TP
+.I ~/.local/share/fonts/typecase/
+Fonts added with Typecase, a folder for each family.
+.TP
+.I ~/.config/cosmic/dev.kuiperbelt.Typecase/
+Settings and favorites.
+.TP
+.I ~/.cache/cosmic-ext-typecase/
+The list of Google Fonts and samples already seen. It can be deleted.

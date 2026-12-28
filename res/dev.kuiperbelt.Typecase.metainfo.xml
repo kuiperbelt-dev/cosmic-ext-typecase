@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component type="desktop-application">
+  <id>dev.kuiperbelt.Typecase</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Typecase</name>
+  <summary>Font manager for the COSMIC™ desktop</summary>
+  <developer id="io.github.prestonbrown">
+    <name>Preston Brown</name>
+  </developer>
+  <description>
+    <p>See every font on your computer in its own letters, with a text you type yourself, and get new ones.</p>
+    <ul>
+      <li>Find a font by name or kind, mark favorites and compare up to four side by side</li>
+      <li>Look at all styles, a page of text and every character of a font</li>
+      <li>Browse Google Fonts and install a font with one click</li>
+      <li>Add font files, or delete fonts you added, with Undo and without a password</li>
+    </ul>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Fonts in their own letters</caption>
+      <image>https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/docs/images/list.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Three fonts side by side</caption>
+      <image>https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/docs/images/compare.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The page of a font</caption>
+      <image>https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/docs/images/font.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Google Fonts</caption>
+      <image>https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/docs/images/google.png</image>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">dev.kuiperbelt.Typecase.desktop</launchable>
+  <url type="homepage">https://github.com/kuiperbelt-dev/cosmic-ext-typecase</url>
+  <url type="bugtracker">https://github.com/kuiperbelt-dev/cosmic-ext-typecase/issues</url>
+  <url type="vcs-browser">https://github.com/kuiperbelt-dev/cosmic-ext-typecase</url>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <provides>
+    <binary>cosmic-ext-typecase</binary>
+    <mediatype>font/ttf</mediatype>
+    <mediatype>font/otf</mediatype>
+    <mediatype>font/collection</mediatype>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-28">
+      <description>
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+</component>

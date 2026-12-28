@@ -1,0 +1,10 @@
+[package]
+name = "cosmic-ext-new-id"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Takes along what goes by an app's ID when the ID changes"
+
+# The standard library only: programs without a window use it too.
+[dependencies]
