@@ -1,4 +1,4 @@
-<img src="https://kuiperbelt.dev/img/app-typecase.svg" alt="" width="96" align="right">
+<img src="res/dev.kuiperbelt.Typecase.svg" alt="" width="96" align="right">
 
 # Typecase
 
