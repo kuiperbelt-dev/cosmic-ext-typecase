@@ -1,3 +1,10 @@
+cosmic-ext-typecase (0.1.1) unstable; urgency=medium
+
+  * Buttons and spacing follow the density set in COSMIC.
+  * Problems are written to the system log.
+
+ -- Preston Brown <7024735+prestonbrown@users.noreply.github.com>  Wed, 30 Dec 2026 18:26:27 -0500
+
 cosmic-ext-typecase (0.1.0) unstable; urgency=medium
 
   * First version.

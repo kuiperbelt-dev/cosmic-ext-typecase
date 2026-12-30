@@ -19,12 +19,11 @@ use crate::words;
 
 const SIDEBAR_W: f32 = 224.0;
 const MENU_WIDTH: u16 = 280;
-/// The check box at the left of a row, and its actions at the right.
+/// The check box at the left of a row.
 const CHECK_W: f32 = 32.0;
-const ACTIONS_W: f32 = 72.0;
 const INSTALL_W: f32 = 120.0;
-/// A row without its sample: the line with the name, and the room around both.
-const ROW_REST: f32 = 41.0;
+/// The line with a font's name.
+const NAME_LINE: f32 = 17.0;
 const LINE: f32 = 1.5;
 /// The side of a character's cell, and the size of the character in it.
 const CELL: f32 = 48.0;
@@ -34,7 +33,14 @@ const TITLE: f32 = 40.0;
 
 /// The height of a row of the list.
 pub fn row_h(app: &App) -> f32 {
-    (app.config.size as f32 * LINE).ceil() + ROW_REST
+    let around = 2.0 * f32::from(theme::spacing().space_xs);
+    (app.config.size as f32 * LINE).ceil() + NAME_LINE + around
+}
+
+/// The width of a row's actions: two icon buttons and some room.
+fn actions_w() -> f32 {
+    let sp = theme::spacing();
+    2.0 * (16.0 + 2.0 * f32::from(sp.space_xxs)) + f32::from(sp.space_xxs)
 }
 
 /// The height the list has, about: the bars above it take two lines, or more in a narrow window.
@@ -858,9 +864,12 @@ fn font_row<'a>(app: &'a App, i: usize, r: &Row) -> Element<'a, Message> {
     let near = hover || cursor;
 
     let check: Element<'a, Message> = if font && (near || !st.checked().is_empty()) {
-        widget::checkbox(checked)
-            .on_toggle(move |_| Message::Check(i))
-            .into()
+        let mark = widget::checkbox(checked).on_toggle(move |_| Message::Check(i));
+        // The box is small; all of the room around it takes the click.
+        let room = container(mark)
+            .width(Length::Fill)
+            .center_y(Length::Fixed(f32::from(sp.space_l)));
+        widget::mouse_area(room).on_press(Message::Check(i)).into()
     } else {
         widget::space::horizontal().width(0).into()
     };
@@ -877,7 +886,7 @@ fn font_row<'a>(app: &'a App, i: usize, r: &Row) -> Element<'a, Message> {
     } else {
         icon::from_name("go-next-symbolic").size(16).into()
     };
-    let right = if google { INSTALL_W } else { ACTIONS_W };
+    let right = if google { INSTALL_W } else { actions_w() };
     let edge = f32::from(sp.space_xs);
     let picture = match row_key(app, r) {
         Some(k) => sample_on(
@@ -1203,16 +1212,16 @@ fn compare_page<'a>(app: &'a App, names: &'a [String], google: bool) -> Element<
     let scale = app.scale;
     let (beside, w) = compare_columns(app, names.len());
     let open = |name: &str| {
-        button::custom(
-            text::heading(name.to_string())
-                .wrapping(cosmic::iced::core::text::Wrapping::None)
-                .ellipsize(cosmic::iced::core::text::Ellipsize::End(
-                    cosmic::iced::core::text::EllipsizeHeightLimit::Lines(1),
-                )),
-        )
-        .class(theme::Button::Link)
-        .padding(0)
-        .on_press(Message::CompareOpen(name.to_string()))
+        let words = text::heading(name.to_string())
+            .wrapping(cosmic::iced::core::text::Wrapping::None)
+            .ellipsize(cosmic::iced::core::text::Ellipsize::End(
+                cosmic::iced::core::text::EllipsizeHeightLimit::Lines(1),
+            ));
+        button::custom(container(words).center_y(Length::Fill))
+            .class(theme::Button::Link)
+            .padding(0)
+            .height(Length::Fixed(f32::from(sp.space_l)))
+            .on_press(Message::CompareOpen(name.to_string()))
     };
     let close = |name: &str| {
         button::icon(icon::from_name("window-close-symbolic").size(16))

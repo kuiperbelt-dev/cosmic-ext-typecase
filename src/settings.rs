@@ -50,7 +50,7 @@ impl Config {
         if let Some(h) = handle()
             && self.write_entry(&h).is_err()
         {
-            say!("{} the settings could not be saved", crate::clock());
+            cosmic_ext_log::error!("settings-save-failed", "The settings could not be saved");
         }
     }
 }

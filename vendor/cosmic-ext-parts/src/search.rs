@@ -58,8 +58,12 @@ pub fn field<'a, M: Clone + 'static>(
 
 /// The magnifier. `tip` names it and its key.
 pub fn magnifier<'a, M: Clone + 'static>(tip: String, on_press: M) -> Element<'a, M> {
+    // The header is 32 px high inside at every density: more padding than 8 cuts the icon.
+    let padding = cosmic::theme::spacing().space_xxs.min(8);
     widget::tooltip(
-        button::icon(icon::from_name("system-search-symbolic").size(16)).on_press(on_press),
+        button::icon(icon::from_name("system-search-symbolic").size(16))
+            .padding(padding)
+            .on_press(on_press),
         text::body(tip),
         widget::tooltip::Position::Bottom,
     )

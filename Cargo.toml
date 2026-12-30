@@ -1,6 +1,6 @@
 [package]
 name = "cosmic-ext-typecase"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 description = "Font manager for the COSMIC desktop"
@@ -13,6 +13,7 @@ members = [".", "crates/typecase-core", "crates/cosmic-keylabel"]
 typecase-core = { path = "crates/typecase-core" }
 # Menus, drawer, sidebar, search box and empty page, the same in every app (vendor/README.md).
 cosmic-ext-parts = { path = "vendor/cosmic-ext-parts" }
+cosmic-ext-log = { path = "vendor/cosmic-ext-parts/log" }
 cosmic-keylabel = { path = "crates/cosmic-keylabel" }
 # Software renderer only: the GPU renderer starts later and uses more memory.
 libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["winit", "wayland", "tokio", "multi-window", "desktop", "desktop-systemd-scope", "single-instance", "xdg-portal", "about"] }

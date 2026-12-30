@@ -55,6 +55,14 @@
     <mediatype>font/collection</mediatype>
   </provides>
   <releases>
+    <release version="0.1.1" date="2026-12-30">
+      <description>
+        <ul>
+          <li>Buttons and spacing follow the density set in COSMIC</li>
+          <li>Problems are written to the system log</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-28">
       <description>
         <p>First version.</p>

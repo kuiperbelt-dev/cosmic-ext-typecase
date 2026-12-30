@@ -17,25 +17,9 @@ pub mod viewer;
 pub mod words;
 
 use std::path::PathBuf;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const APP_ID: &str = "dev.kuiperbelt.Typecase";
 pub const NAME: &str = "cosmic-ext-typecase";
-
-/// UTC time of day with milliseconds, for log lines.
-pub fn clock() -> String {
-    let t = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default();
-    let s = t.as_secs() % 86_400;
-    format!(
-        "{:02}:{:02}:{:02}.{:03}",
-        s / 3600,
-        s / 60 % 60,
-        s % 60,
-        t.subsec_millis()
-    )
-}
 
 /// The real pixels in a logical one, each time they change. The size at the start is asked for with
 /// `window::scale_factor`.

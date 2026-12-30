@@ -28,7 +28,7 @@ use crate::notes::Notes;
 use crate::pictures::{self, Done, Key as PictureKey, Pictures};
 use crate::settings::{Config, SIZE, SIZES};
 use crate::state::{Page, Place, State, reveal};
-use crate::{Folders, clock, fl, view, words};
+use crate::{Folders, fl, view, words};
 
 /// The width at which the list is still useful beside a drawer.
 pub const BESIDE_DRAWER: f32 = 620.0;
@@ -294,10 +294,6 @@ pub struct App {
     chars: (String, Arc<Vec<char>>),
     /// A font to open once the fonts are read.
     show: Option<String>,
-}
-
-fn log(text: &str) {
-    say!("{} {text}", clock());
 }
 
 /// Runs `work` away from the window and answers with its message.
@@ -632,7 +628,7 @@ impl App {
     fn after_adding(&mut self, added: Added, bad: Unusable) -> Task<Message> {
         let mut tasks = Vec::new();
         if let Some(kind) = added.failed {
-            log(&format!("a font could not be written: {kind:?}"));
+            cosmic_ext_log::error!("font-write-failed", "A font could not be written: {kind:?}");
             tasks.push(self.toast(fl!("toast-disk")));
         }
         if !bad.damaged.is_empty() {
@@ -881,7 +877,11 @@ impl App {
                 self.pictures.forget_changed();
                 self.state.set_families(Arc::unwrap_or_clone(families));
                 if first {
-                    log(&format!("{} families", self.state.count(Place::All)));
+                    cosmic_ext_log::debug!(
+                        "fonts-read",
+                        "{} families",
+                        self.state.count(Place::All)
+                    );
                 }
                 let show = match self.show.take() {
                     Some(name) => self.show_font(name),
@@ -897,7 +897,7 @@ impl App {
                 return Task::batch([show, added, scale]);
             }
             Message::ScanFailed => {
-                log("the fonts could not be read");
+                cosmic_ext_log::error!("fonts-unreadable", "The fonts could not be read");
                 self.scanned = true;
             }
             Message::Picture(d) => {
@@ -1034,7 +1034,10 @@ impl App {
                 return Task::batch([toast, self.scan()]);
             }
             Message::Deleted(what, Err(kind)) => {
-                log(&format!("a font could not be deleted: {kind:?}"));
+                cosmic_ext_log::error!(
+                    "font-delete-failed",
+                    "A font could not be deleted: {kind:?}"
+                );
                 return self.toast(fl!("toast-delete-failed", what = what));
             }
             Message::Compare => {
@@ -1112,7 +1115,10 @@ impl App {
                 return match done {
                     Ok(added) => self.after_adding(added, Unusable::default()),
                     Err(e) => {
-                        log(&format!("Google Fonts: {e:?}"));
+                        cosmic_ext_log::error!(
+                            "download-failed",
+                            "A font from Google could not be added: {e:?}"
+                        );
                         self.toast(if e == NetError::Offline {
                             fl!("toast-offline")
                         } else {
@@ -1133,7 +1139,10 @@ impl App {
             Message::TakenBack(what, failed) => {
                 let toast = match failed {
                     Some(kind) => {
-                        log(&format!("a font could not be taken back: {kind:?}"));
+                        cosmic_ext_log::error!(
+                            "font-restore-failed",
+                            "A font could not be taken back: {kind:?}"
+                        );
                         self.toast(fl!("toast-delete-failed", what = what))
                     }
                     None => Task::none(),
@@ -1157,10 +1166,17 @@ impl App {
             Message::List(Ok(l)) => {
                 self.state.set_catalog(Arc::unwrap_or_clone(l));
                 self.list = List::Here;
-                log(&format!("{} families at Google", self.state.catalog_len()));
+                cosmic_ext_log::debug!(
+                    "catalog-read",
+                    "{} families at Google",
+                    self.state.catalog_len()
+                );
             }
             Message::List(Err(e)) => {
-                log(&format!("Google's list: {e:?}"));
+                cosmic_ext_log::warning!(
+                    "catalog-failed",
+                    "Google's list could not be read: {e:?}"
+                );
                 self.list = if self.state.catalog_len() > 0 {
                     List::Here
                 } else {
@@ -1293,7 +1309,6 @@ impl cosmic::Application for App {
             config,
         };
         app.google_text = app.sample().to_string();
-        log("started");
         let list = if app.config.place == Place::Google {
             app.stored()
         } else {

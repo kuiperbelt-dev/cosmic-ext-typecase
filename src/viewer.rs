@@ -11,7 +11,7 @@ use typecase_core::{install, scan};
 
 use crate::pictures::{self, Done, Key, Pictures, Shape, Source};
 use crate::view::{Ink, ink, sample};
-use crate::{Folders, clock, fl, words};
+use crate::{Folders, fl, words};
 
 /// A family in one of the files.
 #[derive(Clone, Debug)]
@@ -247,7 +247,10 @@ impl cosmic::Application for Viewer {
                         let (incoming, _) = install::read(&files);
                         let added = install::add(&incoming, None, &fonts);
                         if let Some(kind) = added.failed {
-                            say!("{} a font could not be written: {kind:?}", clock());
+                            cosmic_ext_log::error!(
+                                "font-write-failed",
+                                "A font could not be written: {kind:?}"
+                            );
                         }
                         added.failed.is_none()
                             && !(added.families.is_empty() && added.had.is_empty())
@@ -273,7 +276,11 @@ impl cosmic::Application for Viewer {
                         .spawn()
                 });
                 if let Err(e) = started {
-                    say!("{} the main window did not start: {:?}", clock(), e.kind());
+                    cosmic_ext_log::error!(
+                        "window-start-failed",
+                        "The main window did not start: {:?}",
+                        e.kind()
+                    );
                     return Task::none();
                 }
                 return cosmic::iced::exit();

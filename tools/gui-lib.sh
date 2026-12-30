@@ -35,7 +35,7 @@ gui_start() { # WxH [SCALE] [dark|light]
 
 gui_app() { # ARGS...
     vdesk run env HOME="$HOME_OF_APP" XDG_CONFIG_HOME="$HOME_OF_APP/.config" XDG_DATA_HOME="$HOME_OF_APP/.local/share" \
-        XDG_CACHE_HOME="$HOME_OF_APP/.cache" XDG_STATE_HOME="$HOME_OF_APP/.local/state" "$BIN" "$@" > /dev/null
+        XDG_CACHE_HOME="$HOME_OF_APP/.cache" XDG_STATE_HOME="$HOME_OF_APP/.local/state" KUIPERBELT_LOG=stderr "$BIN" "$@" > /dev/null
 }
 
 gui_stop() {

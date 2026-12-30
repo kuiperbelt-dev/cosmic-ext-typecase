@@ -6,10 +6,10 @@ mod say;
 use std::path::PathBuf;
 
 use cosmic::iced::{Limits, Size};
+use cosmic_ext_typecase::NAME;
 use cosmic_ext_typecase::app::{App, Cli, Command};
 use cosmic_ext_typecase::settings::Config;
 use cosmic_ext_typecase::viewer::Viewer;
-use cosmic_ext_typecase::{NAME, clock};
 
 const USAGE: &str = "usage: cosmic-ext-typecase [FONT FILE...]\n       cosmic-ext-typecase --show FONT NAME\n       cosmic-ext-typecase --version | --help";
 
@@ -17,6 +17,12 @@ fn main() {
     // `args()` panics on text that is not UTF-8.
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     let words: Vec<&str> = args.iter().filter_map(|a| a.to_str()).collect();
+    match words.first() {
+        Some(&("--version" | "-V" | "--help" | "-h")) => {
+            cosmic_ext_log::start_quietly(NAME, env!("CARGO_PKG_VERSION"));
+        }
+        _ => cosmic_ext_log::start(NAME, env!("CARGO_PKG_VERSION")),
+    }
     match words.first() {
         Some(&("--version" | "-V")) => {
             answer!("{NAME} {}", env!("CARGO_PKG_VERSION"));
@@ -48,8 +54,8 @@ fn main() {
             cosmic::app::run::<Viewer>(settings.size(Size::new(640.0, 520.0)), files)
         }
     };
-    if let Err(e) = done {
-        say!("{} the window stopped: {e}", clock());
+    if done.is_err() {
+        cosmic_ext_log::error!("window-stopped", "The window stopped on a fault");
         std::process::exit(1);
     }
 }
