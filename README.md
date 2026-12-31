@@ -2,7 +2,7 @@
 
 # Typecase
 
-A font manager for the COSMIC desktop. Browse the fonts you have, compare up to four side by side with your own text, and install any of about 2,000 more from Google Fonts. If you've used Font Book on the Mac, it will feel familiar.
+A font manager for COSMIC. Browse the fonts you have, compare up to four side by side with your own text, and install any of about 2,000 more from Google Fonts.
 
 [Manual](docs/MANUAL.md) · [kuiperbelt.dev/typecase](https://kuiperbelt.dev/typecase/) · [What's new](CHANGELOG.md)
 
