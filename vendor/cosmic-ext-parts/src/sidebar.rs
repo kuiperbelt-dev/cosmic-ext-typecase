@@ -20,6 +20,8 @@ use crate::named::alone;
 pub const ROW_H: f32 = 32.0;
 const ICON: u16 = 16;
 const DOT: f32 = 12.0;
+/// How far a level stands in, as in libcosmic's navigation bar.
+const INDENT: u16 = 16;
 
 /// A place to go. `on_press` is sent by a click, by Enter and by Space.
 pub struct Row<'a, M> {
@@ -27,6 +29,7 @@ pub struct Row<'a, M> {
     name: String,
     trail: Option<Element<'a, M>>,
     wraps: bool,
+    under: bool,
     open: bool,
     id: Option<widget::Id>,
     on_press: M,
@@ -39,6 +42,7 @@ pub fn row<'a, M: Clone + 'static>(name: impl Into<String>, on_press: M) -> Row<
         name: name.into(),
         trail: None,
         wraps: false,
+        under: false,
         open: false,
         id: None,
         on_press,
@@ -99,6 +103,12 @@ impl<'a, M: Clone + 'static> Row<'a, M> {
         self
     }
 
+    /// Belongs to the [`section`] above it: its content stands further in, its pill is as wide as the others.
+    pub fn under(mut self) -> Self {
+        self.under = true;
+        self
+    }
+
     /// The row whose place is shown.
     pub fn open(mut self, open: bool) -> Self {
         self.open = open;
@@ -128,9 +138,12 @@ impl<'a, M: Clone + 'static> From<Row<'a, M>> for Element<'a, M> {
             name.wrapping(Wrapping::None)
                 .ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(1)))
         };
-        let line = widget::row::with_capacity(3)
+        // The row's own spacing is the rest of the step.
+        let step = INDENT.saturating_sub(sp.space_xxs);
+        let line = widget::row::with_capacity(4)
             .spacing(sp.space_xxs)
             .align_y(Alignment::Center)
+            .push_maybe(r.under.then(|| widget::space::horizontal().width(step)))
             .push_maybe(r.lead)
             .push(name)
             .push_maybe(r.trail);
@@ -223,6 +236,61 @@ pub fn heading<'a, M: 'static>(label: impl Into<String>) -> Element<'a, M> {
     let sp = theme::spacing();
     container(text::caption_heading(label.into()))
         .padding([sp.space_xxs, sp.space_s, 0, sp.space_s])
+        .into()
+}
+
+/// A [`heading`] that opens and closes the rows under it. A click, Enter and Space send `on_press`. The arrow shows
+/// which it is; `count` is the sum of the counts of the rows, shown while they are closed.
+pub fn section<'a, M: Clone + 'static>(
+    label: impl Into<String>,
+    open: bool,
+    count: usize,
+    on_press: M,
+) -> Element<'a, M> {
+    let sp = theme::spacing();
+    let arrow = if open {
+        "pan-down-symbolic"
+    } else {
+        "pan-end-symbolic"
+    };
+    let line = widget::row::with_capacity(3)
+        .spacing(sp.space_xxs)
+        .align_y(Alignment::Center)
+        .push(icon::from_name(arrow).size(ICON))
+        .push(
+            text::caption_heading(label.into())
+                .wrapping(Wrapping::None)
+                .ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(1)))
+                .width(Length::Fill),
+        )
+        .push_maybe((!open && count > 0).then(|| text::caption(count.to_string())));
+    let focus = Rc::new(Cell::new(false));
+    let space = Space {
+        focused: focus.clone(),
+        on_press: on_press.clone(),
+    };
+    let line = cosmic::iced::widget::stack![line, Element::new(space)];
+    let style = move |tint: Option<f32>| {
+        let focus = focus.clone();
+        Box::new(move |focused: bool, t: &Theme| {
+            focus.set(focused);
+            look(t, false, focused, tint)
+        })
+    };
+    let line = container(line)
+        .center_y(Length::Fill)
+        .class(theme::Container::custom(|_| container::Style::default()));
+    button::custom(line)
+        .padding([0, sp.space_s])
+        .width(Length::Fill)
+        .height(Length::Fixed(ROW_H))
+        .class(theme::Button::Custom {
+            active: style(None),
+            disabled: Box::new(move |t| look(t, false, false, None)),
+            hovered: style(Some(0.3)),
+            pressed: style(Some(0.25)),
+        })
+        .on_press(on_press)
         .into()
 }
 

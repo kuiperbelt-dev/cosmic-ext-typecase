@@ -19,8 +19,9 @@ pub fn alone<'a, M: Clone + 'a>(named: impl Into<Element<'a, M>>) -> Element<'a,
 pub mod screen {
     use cosmic::iced::core::renderer::{Headless, Style};
     use cosmic::iced::core::widget::operation::{Operation, Outcome, black_box, focusable};
+    use cosmic::iced::core::window::RedrawRequest;
     use cosmic::iced::core::{Event, clipboard, window};
-    use cosmic::iced::runtime::user_interface::{Cache, UserInterface};
+    use cosmic::iced::runtime::user_interface::{Cache, State, UserInterface};
     use cosmic::iced::{Color, Pixels, Point, Size, mouse};
     use cosmic::{Element, widget::Id};
 
@@ -59,6 +60,25 @@ pub mod screen {
             );
             self.cache = ui.into_cache();
             sent
+        }
+
+        /// Asks `view` for its frame of the time `now`, without drawing it. Returns when it wants the next one.
+        pub fn frame<M>(&mut self, view: Element<'_, M>, now: std::time::Instant) -> RedrawRequest {
+            let cache = std::mem::take(&mut self.cache);
+            let mut ui = UserInterface::build(view, self.size, cache, &mut self.renderer);
+            let redraw = Event::Window(window::Event::RedrawRequested(now));
+            let (state, _) = ui.update(
+                &[redraw],
+                mouse::Cursor::Unavailable,
+                &mut self.renderer,
+                &mut clipboard::Null,
+                &mut Vec::new(),
+            );
+            self.cache = ui.into_cache();
+            match state {
+                State::Updated { redraw_request, .. } => redraw_request,
+                State::Outdated => RedrawRequest::NextFrame,
+            }
         }
 
         /// Draws one frame of `view`, first giving the keyboard to `focus`. Returns what has the keyboard then.

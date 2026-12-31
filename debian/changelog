@@ -1,3 +1,10 @@
+cosmic-ext-typecase (0.1.2) unstable; urgency=medium
+
+  * Installing a Google font shows a small spinner, and a check mark
+    draws itself when the font is there.
+
+ -- Preston Brown <7024735+prestonbrown@users.noreply.github.com>  Thu, 31 Dec 2026 12:45:55 -0500
+
 cosmic-ext-typecase (0.1.1) unstable; urgency=medium
 
   * Buttons and spacing follow the density set in COSMIC.

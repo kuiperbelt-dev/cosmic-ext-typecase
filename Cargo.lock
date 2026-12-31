@@ -995,12 +995,15 @@ name = "cosmic-ext-parts"
 version = "0.1.0"
 dependencies = [
  "cosmic-ext-new-id",
+ "iced_accessibility",
  "libcosmic",
+ "zbus 6.7.0",
+ "zruntime",
 ]
 
 [[package]]
 name = "cosmic-ext-typecase"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cosmic-ext-log",
  "cosmic-ext-parts",
@@ -2342,6 +2345,7 @@ dependencies = [
  "cosmic-client-toolkit",
  "dnd",
  "glam",
+ "iced_accessibility",
  "lilt",
  "log",
  "mime 0.1.0",
@@ -2431,6 +2435,7 @@ dependencies = [
  "bytes",
  "cosmic-client-toolkit",
  "dnd",
+ "iced_accessibility",
  "iced_core",
  "iced_futures",
  "raw-window-handle",
@@ -2495,6 +2500,7 @@ dependencies = [
  "build_helpers",
  "cosmic-client-toolkit",
  "dnd",
+ "iced_accessibility",
  "iced_renderer",
  "iced_runtime",
  "log",
@@ -2515,6 +2521,7 @@ dependencies = [
  "cosmic-client-toolkit",
  "cursor-icon",
  "dnd",
+ "iced_accessibility",
  "iced_debug",
  "iced_futures",
  "iced_graphics",
@@ -3064,6 +3071,7 @@ dependencies = [
  "i18n-embed",
  "i18n-embed-fl",
  "iced",
+ "iced_accessibility",
  "iced_core",
  "iced_futures",
  "iced_renderer",

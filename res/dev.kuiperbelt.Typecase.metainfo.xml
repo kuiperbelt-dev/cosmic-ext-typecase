@@ -55,6 +55,13 @@
     <mediatype>font/collection</mediatype>
   </provides>
   <releases>
+    <release version="0.1.2" date="2026-12-31">
+      <description>
+        <ul>
+          <li>Installing a Google font shows a small spinner, and a check mark draws itself when the font is there</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-30">
       <description>
         <ul>

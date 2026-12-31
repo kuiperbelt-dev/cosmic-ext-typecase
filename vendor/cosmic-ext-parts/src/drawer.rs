@@ -6,6 +6,7 @@
 //! fields. Here the content keeps its place whether the drawer is closed, beside it or over it. The drawer looks like
 //! libcosmic's, which cannot be taken out of its window.
 
+use cosmic::iced::widget::scrollable::{AbsoluteOffset, scroll_to};
 use cosmic::iced::widget::{opaque, stack};
 use cosmic::iced::{Alignment, Length, Padding};
 use cosmic::widget::{
@@ -40,6 +41,19 @@ pub fn place(room: f32, needs: f32) -> Place {
     } else {
         Place::Over((room - SEEN - GAP).clamp(MIN, MAX).min(room))
     }
+}
+
+fn body() -> cosmic::widget::Id {
+    cosmic::widget::Id::new("drawer-body")
+}
+
+/// Scrolls the drawer to its top, for when it shows something else than before.
+pub fn to_top<M: Send + 'static>() -> cosmic::iced::Task<M> {
+    let top = AbsoluteOffset {
+        x: None,
+        y: Some(0.0),
+    };
+    scroll_to(body(), top)
 }
 
 /// What the drawer shows.
@@ -130,7 +144,7 @@ fn panel<'a, M: Clone + 'static>(d: Drawer<'a, M>, width: f32, over: bool) -> El
         .push(title)
         .push(close);
     let below = if d.footer.is_some() { 0 } else { sp.space_l };
-    let body = scrollable(container(d.content).padding([0, side, below, side]));
+    let body = scrollable(container(d.content).padding([0, side, below, side])).id(body());
     let body = column::with_capacity(3)
         .push(head)
         .push(body.height(Length::Fill))

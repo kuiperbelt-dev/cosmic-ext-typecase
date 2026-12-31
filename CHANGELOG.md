@@ -1,5 +1,9 @@
 # Typecase changelog
 
+## 0.1.2 (2026-12-31)
+
+- Installing a Google font shows a small spinner, and a check mark draws itself when the font is there.
+
 ## 0.1.1 (2026-12-30)
 
 - Buttons and spacing follow the density set in COSMIC.

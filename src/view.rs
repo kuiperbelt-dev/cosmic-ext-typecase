@@ -1,10 +1,13 @@
 //! What the main window shows.
 
+use std::time::Instant;
+
 use cosmic::iced::{Alignment, Background, Border, Length};
 use cosmic::widget::menu::{Item, ItemHeight, ItemWidth};
 use cosmic::widget::text_input::StyleSheet as _;
 use cosmic::widget::{self, button, column, container, icon, row, text};
 use cosmic::{Apply, Element, theme};
+use cosmic_ext_parts::motion::{self, CheckLook, Done};
 use cosmic_ext_parts::{drawer, empty, list_head, named, search, sidebar};
 use typecase_core::catalog::{Entry, Sort};
 use typecase_core::family::{Family, Origin, Style, style_name};
@@ -833,13 +836,26 @@ fn trash<'a>(name: &str) -> Element<'a, Message> {
         .into()
 }
 
+/// The mark of an installed font. One installed just now draws itself.
+fn installed_mark<'a>(since: Option<Instant>) -> Element<'a, Message> {
+    let theme = theme::active();
+    let c = theme.cosmic();
+    let look = CheckLook {
+        ring: c.success_color().into(),
+        fill: c.success_color().into(),
+        mark: c.on_success_color().into(),
+        ring_width: 2.0,
+    };
+    motion::check(16.0, look, Some(since.map_or(Done::Long, Done::Now)))
+}
+
 /// "Install", or how far that is.
 fn install<'a>(app: &App, name: &str) -> Element<'a, Message> {
     if app.state.family(name).is_some() {
         return row::with_capacity(2)
             .spacing(theme::spacing().space_xxs)
             .align_y(Alignment::Center)
-            .push(icon::from_name("object-select-symbolic").size(16))
+            .push(installed_mark(app.installed_at.get(name).copied()))
             .push(caption(fl!("installed")))
             .into();
     }
@@ -849,8 +865,20 @@ fn install<'a>(app: &App, name: &str) -> Element<'a, Message> {
     } else {
         fl!("install")
     };
-    button::standard(label)
-        .on_press_maybe((!busy).then(|| Message::Install(name.to_string())))
+    // The spinner's place is kept, so the button does not move.
+    let spinner: Element<'a, Message> = if busy {
+        widget::indeterminate_circular().size(16.0).into()
+    } else {
+        widget::space::horizontal().width(16).into()
+    };
+    row::with_capacity(2)
+        .spacing(theme::spacing().space_xxs)
+        .align_y(Alignment::Center)
+        .push(spinner)
+        .push(
+            button::standard(label)
+                .on_press_maybe((!busy).then(|| Message::Install(name.to_string()))),
+        )
         .into()
 }
 

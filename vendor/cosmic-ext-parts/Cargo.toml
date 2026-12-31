@@ -4,14 +4,21 @@ version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 publish = false
-description = "Interface parts shared by a family of COSMIC apps: menus, drawer, sidebar, search box, empty page"
+description = "Interface parts shared by a family of COSMIC apps: menus, drawer, sidebar, search box, empty page, device pictures, small motions"
 
 [features]
 # A window without a desktop for an app's own tests. Turn it on under [dev-dependencies].
 screen = []
+# Tells screen readers what is inside our own widgets. An app turns it on where it turns on libcosmic's "a11y".
+a11y = ["libcosmic/a11y", "dep:iced_accessibility"]
 
 # By its address alone, as the app names it too: Cargo takes a `rev` for another library. The app's Cargo.lock says
 # which revision is built.
 [dependencies]
 cosmic-ext-new-id = { path = "new-id" }
 libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["winit", "wayland", "multi-window"] }
+# What screen readers are told by a widget of our own; the same crate libcosmic uses.
+iced_accessibility = { git = "https://github.com/pop-os/libcosmic.git", optional = true }
+# The file manager and the settings portal, over the session's bus.
+zbus = { version = "6", default-features = false, features = ["default-rt"] }
+zruntime = { version = "0.2", features = ["helper"] }

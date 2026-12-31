@@ -255,6 +255,10 @@ pub struct App {
     /// The text Google is asked for samples of; it follows the sample text after a pause.
     pub google_text: String,
     pub installing: HashSet<String>,
+    /// Google fonts that are written and wait to be found by the next reading of the fonts.
+    arriving: Vec<String>,
+    /// Google fonts installed here, and since when each is there.
+    pub installed_at: HashMap<String, Instant>,
     pub hover: Option<usize>,
     pub offset: f32,
     /// The height the list was last seen to have.
@@ -625,6 +629,19 @@ impl App {
         })
     }
 
+    /// Ends "Installing" for the written fonts that are now found, which get their check. A reading that began
+    /// before a font was written does not have it yet.
+    fn arrived(&mut self) {
+        let (found, waiting): (Vec<_>, Vec<_>) = std::mem::take(&mut self.arriving)
+            .into_iter()
+            .partition(|name| self.state.family(name).is_some());
+        self.arriving = waiting;
+        for name in found {
+            self.installing.remove(&name);
+            self.installed_at.insert(name, Instant::now());
+        }
+    }
+
     fn after_adding(&mut self, added: Added, bad: Unusable) -> Task<Message> {
         let mut tasks = Vec::new();
         if let Some(kind) = added.failed {
@@ -876,6 +893,7 @@ impl App {
                 self.scanned = true;
                 self.pictures.forget_changed();
                 self.state.set_families(Arc::unwrap_or_clone(families));
+                self.arrived();
                 if first {
                     cosmic_ext_log::debug!(
                         "fonts-read",
@@ -897,6 +915,9 @@ impl App {
                 return Task::batch([show, added, scale]);
             }
             Message::ScanFailed => {
+                for name in std::mem::take(&mut self.arriving) {
+                    self.installing.remove(&name);
+                }
                 cosmic_ext_log::error!("fonts-unreadable", "The fonts could not be read");
                 self.scanned = true;
             }
@@ -1111,7 +1132,12 @@ impl App {
                 });
             }
             Message::InstallDone(name, done) => {
-                self.installing.remove(&name);
+                // A written font goes on "Installing" until it has been found again.
+                if done.as_ref().is_ok_and(|a| !a.families.is_empty()) {
+                    self.arriving.push(name.clone());
+                } else {
+                    self.installing.remove(&name);
+                }
                 return match done {
                     Ok(added) => self.after_adding(added, Unusable::default()),
                     Err(e) => {
@@ -1273,6 +1299,8 @@ impl cosmic::Application for App {
             scanned: false,
             google_text: String::new(),
             installing: HashSet::new(),
+            arriving: Vec::new(),
+            installed_at: HashMap::new(),
             hover: None,
             offset: 0.0,
             list_seen: f32::MAX,

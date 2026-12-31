@@ -36,6 +36,7 @@ fn main() {
     }
     let limits = Limits::NONE.min_width(360.0).min_height(400.0);
     let settings = cosmic::app::Settings::default().size_limits(limits);
+    cosmic_ext_parts::motion::follow_preference();
     let done = match words.as_slice() {
         [] if args.is_empty() => window(settings, Cli::default()),
         ["--show", name] => window(
