@@ -19,6 +19,6 @@ Architecture: amd64 arm64
 Depends: ${misc:Depends}, ${shlibs:Depends}, libwayland-client0, libxkbcommon0
 Recommends: xdg-utils
 Description: Font manager for the COSMIC(TM) desktop
- Typecase shows every installed font in its own letters, with a text of your
- own. It compares fonts, adds and deletes font files for the user without a
- password, and browses and installs Google Fonts.
+ Typecase shows and compares the installed fonts with a text of your own. It
+ adds and deletes font files for the user without a password, and browses and
+ installs Google Fonts.

@@ -1,7 +1,7 @@
 # Typecase manual
 
-Typecase is a font manager for the COSMIC desktop. It shows the fonts on your computer in their own letters, compares
-them, adds and deletes them, and installs fonts from Google Fonts.
+Typecase is a font manager for the COSMIC desktop. It shows and compares the fonts on your computer, adds
+and deletes them, and installs fonts from Google Fonts.
 
 This manual covers using it. For installing and building, see the [README](../README.md).
 

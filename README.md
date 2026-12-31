@@ -2,7 +2,7 @@
 
 # Typecase
 
-See every font on your computer in its own letters, compare a few with your own text, and get new ones from Google Fonts or from files. If you miss Font Book from the Mac, this is it.
+A font manager for the COSMIC desktop. Browse the fonts you have, compare up to four side by side with your own text, and install any of about 2,000 more from Google Fonts. If you've used Font Book on the Mac, it will feel familiar.
 
 [Manual](docs/MANUAL.md) · [kuiperbelt.dev/typecase](https://kuiperbelt.dev/typecase/) · [What's new](CHANGELOG.md)
 
