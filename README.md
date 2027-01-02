@@ -1,33 +1,29 @@
-<img src="res/dev.kuiperbelt.Typecase.svg" alt="" width="96" align="right">
+<img src="https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/res/dev.kuiperbelt.Typecase.svg" alt="" width="96" align="right">
 
 # Typecase
 
 A font manager for COSMIC. Browse the fonts you have, compare up to four side by side with your own text, and install any of about 2,000 more from Google Fonts.
 
-[Manual](docs/MANUAL.md) · [kuiperbelt.dev/typecase](https://kuiperbelt.dev/typecase/) · [What's new](CHANGELOG.md)
+[Manual](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/blob/main/docs/MANUAL.md) · [kuiperbelt.dev/typecase](https://kuiperbelt.dev/typecase/) · [What's new](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/blob/main/CHANGELOG.md)
 
-![The list of fonts, each in its own letters](docs/images/list.png)
+![The list of fonts, each in its own letters](https://raw.githubusercontent.com/kuiperbelt-dev/cosmic-ext-typecase/main/docs/images/list.png)
 
 Adding and deleting fonts takes no password, and **Undo** brings a deleted font back.
 
 ## Install
 
-Add my package source once, and you get updates with the rest of your system:
+For Pop!_OS, Ubuntu 24.04 or newer, Debian 13, and Fedora 44 and 45, on 64-bit Intel and AMD processors.
+
+On Pop!_OS, Ubuntu and Debian, add my package source once, and you get updates with the rest of your system:
 
 ```sh
-curl -LO https://apt.kuiperbelt.dev/kuiperbelt-archive.deb
+wget https://apt.kuiperbelt.dev/kuiperbelt-archive.deb
 sudo apt install ./kuiperbelt-archive.deb
 sudo apt update
 sudo apt install cosmic-ext-typecase
 ```
 
 After that all my apps are in COSMIC Store too.
-
-If you'd rather not add it, download the `.deb` from the [releases page](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/releases), open a terminal in the folder it's in, and run:
-
-```sh
-sudo apt install ./cosmic-ext-typecase_*_amd64.deb
-```
 
 On Fedora:
 
@@ -37,7 +33,7 @@ sudo curl -Lo /etc/yum.repos.d/kuiperbelt.repo \
 sudo dnf install cosmic-ext-typecase
 ```
 
-It's for Pop!_OS, Ubuntu 24.04 or newer, Debian 13, and Fedora 44 and 45, on 64-bit Intel and AMD processors.
+To install without the package source, download the `.deb` from the [releases page](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/releases), open a terminal in that folder and run `sudo apt install ./cosmic-ext-typecase_*_amd64.deb`. The Fedora `.rpm` is on the same page.
 
 ## First steps
 
@@ -85,17 +81,15 @@ just build-release
 sudo just install
 ```
 
-`tools/build-deb.sh` makes the `.deb`. Run it on Ubuntu 24.04 with Rust installed; it gets the rest with `apt`. `just test` runs the tests. [docs/DESIGN.md](docs/DESIGN.md) describes how it works.
-
 ## Feedback and contributing
 
 My apps don't phone home, so I only know what you tell me. What broke, what's missing, what gets on your nerves? [Send feedback](https://kuiperbelt.dev/feedback/) or open an [issue](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/issues). Tell me if you like something, too.
 
-If you like to tinker, it's all here. Take Typecase apart, build your own version, send me a pull request.
+If you like to tinker, it's all here. Take Typecase apart, build your own version, send me a pull request. [docs/DESIGN.md](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/blob/main/docs/DESIGN.md) explains how it works inside.
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). The package includes some GPL-3.0-only code from COSMIC, so the package as a whole is GPL-3.0. [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) lists everything built into it. Each font has a license of its own, shown on its page once it is installed.
+[GPL-3.0-or-later](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/blob/main/LICENSE). The package includes some GPL-3.0-only code from COSMIC, so the package as a whole is GPL-3.0. [THIRD-PARTY-LICENSES.md](https://github.com/kuiperbelt-dev/cosmic-ext-typecase/blob/main/THIRD-PARTY-LICENSES.md) lists everything built into it. Each font has a license of its own, shown on its page once it is installed.
 
 COSMIC is a trademark of System76, Inc. Google Fonts is a service of Google. Typecase is an independent project and is not affiliated with or endorsed by either.
 
