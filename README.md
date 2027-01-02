@@ -41,7 +41,7 @@ Type your own text in the box over the list, and every font shows it. Click a fo
 
 To choose between fonts, check two to four of them and click **Compare**. That works in **Google Fonts** too, before you install anything.
 
-**Add font files** takes `.ttf`, `.otf`, `.ttc` and `.zip` files. You can also drop them on the window.
+**Add font files** takes `.ttf`, `.otf`, `.ttc` and `.zip` files. You can also drop them on the window, from a file manager or a web browser.
 
 | Key | Does |
 |---|---|

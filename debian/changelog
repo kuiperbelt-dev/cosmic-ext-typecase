@@ -1,3 +1,11 @@
+cosmic-ext-typecase (0.2.0) unstable; urgency=medium
+
+  * Font and zip files can also be dragged onto the window from a web
+    browser.
+  * If something you drop cannot be used, the window says so.
+
+ -- Preston Brown <7024735+prestonbrown@users.noreply.github.com>  Fri, 01 Jan 2027 20:48:11 -0500
+
 cosmic-ext-typecase (0.1.2) unstable; urgency=medium
 
   * Installing a Google font shows a small spinner, and a check mark

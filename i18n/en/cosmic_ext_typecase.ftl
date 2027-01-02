@@ -108,6 +108,7 @@ toast-undone = { $what } brought back
 toast-had = { $what } is installed already
 toast-unreadable = Not a usable font: { $what }
 toast-damaged = { $what } is damaged
+toast-drop-unusable = Only font files and zip files can be dropped here
 toast-add-failed = { $what } could not be installed
 toast-disk = The fonts folder cannot be written to
 toast-delete-failed = { $what } could not be deleted

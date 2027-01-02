@@ -11,6 +11,8 @@ description = "Interface parts shared by a family of COSMIC apps: menus, drawer,
 screen = []
 # Tells screen readers what is inside our own widgets. An app turns it on where it turns on libcosmic's "a11y".
 a11y = ["libcosmic/a11y", "dep:iced_accessibility"]
+# The FileTransfer portal's key for files that are dragged out, so that a sandboxed app can open them.
+portal = ["libcosmic/xdg-portal", "dep:libc"]
 
 # By its address alone, as the app names it too: Cargo takes a `rev` for another library. The app's Cargo.lock says
 # which revision is built.
@@ -22,3 +24,10 @@ iced_accessibility = { git = "https://github.com/pop-os/libcosmic.git", optional
 # The file manager and the settings portal, over the session's bus.
 zbus = { version = "6", default-features = false, features = ["default-rt"] }
 zruntime = { version = "0.2", features = ["helper"] }
+# The file manager's list of actions is RON; libcosmic reads its settings with the same crates.
+ron = "0.12"
+libc = { version = "0.2", optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3"

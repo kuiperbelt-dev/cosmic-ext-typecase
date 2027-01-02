@@ -526,30 +526,6 @@ fn side(app: &App, over: bool) -> Element<'_, Message> {
     sidebar::panel(rows, None, Length::Fixed(SIDEBAR_W), over)
 }
 
-/// `page` with a frame around it while files are dragged over it.
-pub fn drop_area<'a>(page: Element<'a, Message>, dragged: bool) -> Element<'a, Message> {
-    let frame = container(widget::space::horizontal())
-        .width(Length::Fill)
-        .height(Length::Fill)
-        .class(theme::Container::custom(move |theme| {
-            let accent = theme.cosmic().accent_color();
-            let mut style = container::Style::default();
-            if dragged {
-                style.background = Some(Background::Color(cosmic::iced::Color {
-                    a: 0.1,
-                    ..accent.into()
-                }));
-                style.border = Border {
-                    color: accent.into(),
-                    width: 2.0,
-                    radius: theme.cosmic().radius_s().into(),
-                };
-            }
-            style
-        }));
-    cosmic::iced::widget::stack![page, frame].into()
-}
-
 pub fn content(app: &App) -> Element<'_, Message> {
     let sp = theme::spacing();
     let page = match app.state.page() {

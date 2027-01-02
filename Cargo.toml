@@ -1,6 +1,6 @@
 [package]
 name = "cosmic-ext-typecase"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 description = "Font manager for the COSMIC desktop"
@@ -36,3 +36,7 @@ debug = 1
 # The software renderer's damage grouping, see vendor/iced_graphics/PATCH.md.
 [patch."https://github.com/pop-os/libcosmic.git"]
 iced_graphics = { path = "vendor/iced_graphics" }
+
+# A drop target takes a font handed over as its contents, see vendor/smithay-clipboard/PATCH.md.
+[patch."https://github.com/pop-os/smithay-clipboard"]
+smithay-clipboard = { path = "vendor/smithay-clipboard" }

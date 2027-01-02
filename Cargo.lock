@@ -996,14 +996,18 @@ version = "0.1.0"
 dependencies = [
  "cosmic-ext-new-id",
  "iced_accessibility",
+ "libc",
  "libcosmic",
+ "ron",
+ "serde",
+ "tempfile",
  "zbus 6.7.0",
  "zruntime",
 ]
 
 [[package]]
 name = "cosmic-ext-typecase"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "cosmic-ext-log",
  "cosmic-ext-parts",
@@ -4949,7 +4953,6 @@ dependencies = [
 [[package]]
 name = "smithay-clipboard"
 version = "0.8.0"
-source = "git+https://github.com/pop-os/smithay-clipboard?tag=sctk-0.20#859b02c88f45c554049a67c6ddeec1692ce0e20b"
 dependencies = [
  "libc",
  "raw-window-handle",

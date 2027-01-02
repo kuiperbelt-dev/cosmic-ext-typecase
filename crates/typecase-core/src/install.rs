@@ -2,7 +2,7 @@
 //! folder, where every program looks.
 
 use std::hash::{Hash, Hasher};
-use std::io::Read;
+use std::io::{Read, Seek};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -98,23 +98,37 @@ pub struct Unusable {
 
 /// Reads the files the user chose: fonts, zip files with fonts in them, and folders.
 pub fn read(paths: &[PathBuf]) -> (Vec<Incoming>, Unusable) {
-    let mut r = Reader {
-        fonts: Vec::new(),
-        bad: Unusable::default(),
-        left: ALL_MOST,
-    };
+    let mut r = Reader::new();
     for p in paths {
         let before = (r.fonts.len(), r.bad.no_font.len(), r.bad.damaged.len());
         if p.is_dir() {
             r.folder(p, 0);
         } else if is_zip(p) {
-            r.zip(p);
+            match std::fs::File::open(p) {
+                Ok(file) => r.zip(&name_of(p), file),
+                Err(_) => r.bad.damaged.push(name_of(p)),
+            }
         } else {
             r.file(p);
         }
         if (r.fonts.len(), r.bad.no_font.len(), r.bad.damaged.len()) == before {
             r.bad.no_font.push(name_of(p));
         }
+    }
+    (r.fonts, r.bad)
+}
+
+/// [`read`] for one file that is not on disk: a font or a zip file, under the name it came with.
+pub fn read_bytes(name: String, bytes: &[u8]) -> (Vec<Incoming>, Unusable) {
+    let mut r = Reader::new();
+    if bytes.starts_with(ZIP_START) {
+        r.zip(&name, std::io::Cursor::new(bytes));
+    } else if !r.take(name.clone(), bytes) {
+        r.bad.no_font.push(name.clone());
+    }
+    // A zip file without a single font in it.
+    if r.fonts.is_empty() && r.bad == Unusable::default() {
+        r.bad.no_font.push(name);
     }
     (r.fonts, r.bad)
 }
@@ -132,11 +146,12 @@ fn is_font(name: &str) -> bool {
         .any(|e| n.ends_with(e))
 }
 
+const ZIP_START: &[u8] = b"PK\x03\x04";
+
 /// Whether a file starts as a zip file does.
 pub fn is_zip(p: &Path) -> bool {
     let mut start = [0u8; 4];
-    std::fs::File::open(p).is_ok_and(|mut f| f.read_exact(&mut start).is_ok())
-        && start == *b"PK\x03\x04"
+    std::fs::File::open(p).is_ok_and(|mut f| f.read_exact(&mut start).is_ok()) && start == ZIP_START
 }
 
 struct Reader {
@@ -147,6 +162,14 @@ struct Reader {
 }
 
 impl Reader {
+    fn new() -> Self {
+        Self {
+            fonts: Vec::new(),
+            bad: Unusable::default(),
+            left: ALL_MOST,
+        }
+    }
+
     /// Takes what is read from `from` if it is a font. `false`: it is none, could not be read, or is too large.
     fn take(&mut self, name: String, from: impl Read) -> bool {
         let limit = self.left.min(FONT_MOST);
@@ -189,12 +212,9 @@ impl Reader {
         }
     }
 
-    fn zip(&mut self, p: &Path) {
-        let Some(mut zip) = std::fs::File::open(p)
-            .ok()
-            .and_then(|f| zip::ZipArchive::new(f).ok())
-        else {
-            self.bad.damaged.push(name_of(p));
+    fn zip(&mut self, zip_name: &str, from: impl Read + Seek) {
+        let Ok(mut zip) = zip::ZipArchive::new(from) else {
+            self.bad.damaged.push(zip_name.to_string());
             return;
         };
         for i in 0..zip.len().min(ZIP_FILES) {

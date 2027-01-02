@@ -1,5 +1,10 @@
 # Typecase changelog
 
+## 0.2.0 (2027-01-01)
+
+- Font and zip files can also be dragged onto the window from a web browser.
+- If something you drop cannot be used, the window says so.
+
 ## 0.1.2 (2026-12-31)
 
 - Installing a Google font shows a small spinner, and a check mark draws itself when the font is there.

@@ -10,12 +10,13 @@
     <name>Preston Brown</name>
   </developer>
   <description>
-    <p>Browse and compare the fonts on your computer with your own text, and install new ones from Google Fonts or from files.</p>
+    <p>A font manager for COSMIC. Browse the fonts you have, compare up to four side by side with your own text, and install any of about 2,000 more from Google Fonts.</p>
     <ul>
       <li>Find a font by name or kind, mark favorites and compare up to four side by side</li>
       <li>Look at all styles, a page of text and every character of a font</li>
       <li>Browse Google Fonts and install a font with one click</li>
-      <li>Add font files, or delete fonts you added, with Undo and without a password</li>
+      <li>Add font files, also by dragging them onto the window from a file manager or a web browser</li>
+      <li>Delete fonts you added, with Undo and without a password</li>
     </ul>
   </description>
   <screenshots>
@@ -55,6 +56,14 @@
     <mediatype>font/collection</mediatype>
   </provides>
   <releases>
+    <release version="0.2.0" date="2027-01-01">
+      <description>
+        <ul>
+          <li>Font and zip files can also be dragged onto the window from a web browser</li>
+          <li>If something you drop cannot be used, the window says so</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-31">
       <description>
         <ul>

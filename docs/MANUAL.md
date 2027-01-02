@@ -45,6 +45,8 @@ The buttons over the list show one kind: sans serif, serif, monospace, handwriti
 
 The star beside a font puts it in **Favorites**.
 
+Right-click a font on your computer for **Favorite** and **Delete**, and for **Compare** when the font is one of two to four checked ones.
+
 ## Looking at one font
 
 Click a font to open its page.
@@ -70,8 +72,9 @@ This works in **Google Fonts** as well, before you install anything.
 
 ## Adding font files
 
-Click **Add font files**, or drop the files on the window. You can add `.ttf`, `.otf` and `.ttc` files, whole folders, and
-`.zip` files as you downloaded them.
+Click **Add font files**, or drop the files on the window from a file manager or a web browser. You can add `.ttf`,
+`.otf` and `.ttc` files, whole folders, and `.zip` files as you downloaded them. If something you drop cannot be used,
+the window says so.
 
 The fonts are added for you only, without a password. Programs that are open see them after you start them again.
 
@@ -79,7 +82,7 @@ A double-click on a font file in COSMIC Files shows it in a small window with an
 
 ## Google Fonts
 
-Click **Install** beside a font. The fonts can be sorted by how popular or how new they are, and limited to a language.
+Click **Install** beside a font. The fonts can be sorted by popularity, by how new they are or by name, and limited to a language.
 
 ![Google Fonts](images/google.png)
 

@@ -9,6 +9,8 @@ const FILES: &str = "org.freedesktop.FileManager1";
 
 /// Asks a running file manager to pick out `file`; with none running, opens the folder it is in with whatever
 /// the desktop opens folders with. Waits for both, so call it off the interface's thread.
+// Some apps' clippy.toml keeps `Command::new` for the one module that starts their own programs.
+#[allow(clippy::disallowed_methods)]
 pub fn show(file: &Path) -> io::Result<()> {
     if zruntime::block_on(ask_files(file)).is_ok_and(|asked| asked) {
         return Ok(());

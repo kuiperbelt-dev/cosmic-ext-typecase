@@ -6,7 +6,6 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use cosmic::app::{Core, Task};
-use cosmic::iced::clipboard::dnd::DndAction;
 use cosmic::iced::keyboard::{self, Key, Modifiers, key::Named};
 use cosmic::iced::widget::scrollable::{AbsoluteOffset, Viewport};
 use cosmic::iced::{Event as IcedEvent, Subscription, event, window};
@@ -15,6 +14,7 @@ use cosmic::widget::menu::{self, KeyBind};
 use cosmic::widget::toaster::{Toast, ToastId};
 use cosmic::{Element, cosmic_theme::Theme as Colors, widget};
 use cosmic_ext_parts::menus::Menus;
+use cosmic_ext_parts::transfer::{self, Given, Wants};
 use cosmic_ext_parts::{drawer, search};
 use typecase_core::catalog::{self, Entry, Sort};
 use typecase_core::family::{Family, Kind};
@@ -212,9 +212,7 @@ pub enum Message {
     SetTab(Tab),
     CopyChar(char),
     AddFiles(Vec<PathBuf>),
-    /// Whether files are being dragged over the window.
-    Dragged(bool),
-    Dropped(Vec<u8>),
+    Dropped(Given),
     AddDone {
         added: Added,
         bad: Unusable,
@@ -274,7 +272,6 @@ pub struct App {
     pub drawer: Option<Drawer>,
     pub about: About,
     pub notes: Notes<Message>,
-    dragged: bool,
     /// When a row's menu last closed.
     row_menu_closed: Option<Instant>,
     /// The first message about an added font says that open programs do not see it yet.
@@ -567,23 +564,50 @@ impl App {
         Task::batch([go, self.scroll_to(y.unwrap_or(0.0))])
     }
 
+    fn dropped(&mut self, given: Given) -> Task<Message> {
+        match given {
+            Given::Files(files) => self.add(files),
+            Given::File {
+                stem,
+                ext: ext @ ("ttf" | "otf" | "ttc" | "zip"),
+                bytes,
+            } => {
+                let name = format!("{}.{ext}", stem.as_deref().unwrap_or("font"));
+                self.install_read(vec![name.clone()], move || {
+                    install::read_bytes(name, &bytes)
+                })
+            }
+            _ => self.toast(fl!("toast-drop-unusable")),
+        }
+    }
+
     fn add(&mut self, files: Vec<PathBuf>) -> Task<Message> {
         if files.is_empty() {
             return Task::none();
         }
+        let names = files
+            .iter()
+            .filter_map(|f| Some(f.file_name()?.to_string_lossy().into_owned()))
+            .collect();
+        self.install_read(names, move || install::read(&files))
+    }
+
+    /// Reads fonts with `read` and installs them, off the window's thread. `names` are reported if that fails.
+    fn install_read(
+        &mut self,
+        names: Vec<String>,
+        read: impl FnOnce() -> (Vec<Incoming>, Unusable) + Send + 'static,
+    ) -> Task<Message> {
         let fonts = self.folders.fonts();
         let failed = Message::AddDone {
             added: Added::default(),
             bad: Unusable {
-                no_font: files
-                    .iter()
-                    .filter_map(|f| Some(f.file_name()?.to_string_lossy().into_owned()))
-                    .collect(),
+                no_font: names,
                 ..Unusable::default()
             },
         };
         aside_or(failed, move || {
-            let (incoming, bad) = install::read(&files);
+            let (incoming, bad) = read();
             Message::AddDone {
                 added: install::add(&incoming, None, &fonts),
                 bad,
@@ -1101,11 +1125,7 @@ impl App {
                 return Task::batch([cosmic::iced::clipboard::write(c.to_string()), toast]);
             }
             Message::AddFiles(files) => return self.add(files),
-            Message::Dragged(over) => self.dragged = over,
-            Message::Dropped(list) => {
-                self.dragged = false;
-                return self.add(dropped(&list));
-            }
+            Message::Dropped(given) => return self.dropped(given),
             Message::AddDone { added, bad } => {
                 // The files a person chose are shown; an installed Google font stays where it was asked for.
                 self.added = added.families.first().cloned();
@@ -1223,15 +1243,6 @@ impl App {
     }
 }
 
-/// The files in a `text/uri-list`.
-fn dropped(list: &[u8]) -> Vec<PathBuf> {
-    String::from_utf8_lossy(list)
-        .lines()
-        .filter(|l| !l.starts_with('#'))
-        .filter_map(|l| url::Url::parse(l.trim()).ok()?.to_file_path().ok())
-        .collect()
-}
-
 /// Asks for font files.
 async fn choose() -> Vec<PathBuf> {
     use cosmic::dialog::file_chooser::{self, FileFilter};
@@ -1313,7 +1324,6 @@ impl cosmic::Application for App {
             drawer: None,
             about: crate::help::about(),
             notes: Notes::new(Message::CloseToast),
-            dragged: false,
             row_menu_closed: None,
             said_restart: false,
             menus,
@@ -1446,16 +1456,11 @@ impl cosmic::Application for App {
         drawer::with(
             widget::toaster(
                 &self.notes.toasts,
-                widget::dnd_destination(
-                    view::drop_area(view::content(self), self.dragged),
-                    vec![std::borrow::Cow::Borrowed("text/uri-list")],
-                )
-                // The dragged files stay where they are.
-                .action(DndAction::Copy)
-                .preferred_action(DndAction::Copy)
-                .on_enter(|_, _, _| Message::Dragged(true))
-                .on_leave(|| Message::Dragged(false))
-                .on_finish(|_, data, _, _, _| Message::Dropped(data)),
+                transfer::area(
+                    view::content(self),
+                    Wants::new().files().fonts(),
+                    Message::Dropped,
+                ),
             ),
             self.drawer.map(|d| crate::help::drawer(self, d)),
             drawer::place(self.window.0, BESIDE_DRAWER),
@@ -1485,16 +1490,5 @@ impl App {
             }
             None => Task::none(),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn dropped_files_are_found_in_their_list() {
-        let list = b"# from Files\r\nfile:///home/a/My%20Font.ttf\r\nhttps://example.com/x.ttf\r\n";
-        assert_eq!(dropped(list), [PathBuf::from("/home/a/My Font.ttf")]);
     }
 }
